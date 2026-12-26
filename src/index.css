@@ -1,207 +1,104 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap');
+@import "@fontsource-variable/instrument-sans";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --page: #eef2f5;
+    --surface: #ffffff;
+    --line: #d8e0e7;
+    --ink: #14212c;
+    --muted: #54646f;
+    --accent: #1d5c9a;
+    --track: #e2e8ee;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --page: #0e151b;
+    --surface: #162029;
+    --line: #26333e;
+    --ink: #e8eef2;
+    --muted: #9bacb8;
+    --accent: #7db7ea;
+    --track: #26333e;
+  }
+
   body {
-    font-family: 'Inter', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply bg-page font-sans text-ink antialiased;
   }
 
-  .playwrite {
-    font-family: 'Sora', sans-serif;
-  }
-
-  .outfit {
-    font-family: 'Inter', sans-serif;
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* Light Theme - Modern Ocean Blue */
-  .light-bg-primary {
-    background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  .card {
+    @apply rounded-2xl border border-line bg-surface p-5 sm:p-6;
   }
 
-  .light-bg-contrast {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(14, 165, 233, 0.1);
+  .card-title {
+    @apply text-lg font-semibold;
   }
 
-  .light-primary {
-    color: #0284C7;
+  .control {
+    @apply flex h-11 items-center justify-center rounded-xl border border-line bg-surface text-ink transition-colors hover:border-muted;
   }
+}
 
-  .light-secondary {
-    color: #1e293b;
-  }
+/* The panel behind the current weather takes the colour of the sky. White text keeps
+   at least 4.5:1 contrast on both ends of every gradient. The class names are put together in
+   lib/conditions.js, so they stay out of Tailwind's layers, which drop classes it can't find. */
+.sky {
+  --from: #1d5c9a;
+  --to: #3475ae;
+  background: linear-gradient(165deg, var(--from), var(--to));
+}
+.sky-cloudy {
+  --from: #475b6b;
+  --to: #607383;
+}
+.sky-fog {
+  --from: #57626b;
+  --to: #69747d;
+}
+.sky-rain {
+  --from: #2f4456;
+  --to: #4a6175;
+}
+.sky-snow {
+  --from: #4c6580;
+  --to: #5f778f;
+}
+.sky-storm {
+  --from: #2a2d43;
+  --to: #474c6c;
+}
+.sky-night {
+  --from: #0f1730;
+  --to: #26345f;
+}
+.sky-night.sky-cloudy,
+.sky-night.sky-fog,
+.sky-night.sky-rain,
+.sky-night.sky-snow {
+  --from: #18212f;
+  --to: #36445a;
+}
+.sky :focus-visible {
+  outline-color: #fff;
+}
 
-  .light-shadow {
-    box-shadow: 0 20px 60px -15px rgba(14, 165, 233, 0.2),
-                0 10px 20px -10px rgba(0, 0, 0, 0.05);
-  }
-
-  .light-btn {
-    background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
-    color: white;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .light-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(14, 165, 233, 0.4);
-  }
-
-  .light-box {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(14, 165, 233, 0.1);
-    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.08);
-  }
-
-  /* Dark Theme - Modern Slate */
-  .dark-bg-primary {
-    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
-  }
-
-  .dark-bg-contrast {
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(6, 182, 212, 0.2);
-  }
-
-  .dark-primary {
-    color: #22d3ee;
-  }
-
-  .dark-secondary {
-    color: #f1f5f9;
-  }
-
-  .dark-shadow {
-    box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.5),
-                0 10px 20px -10px rgba(6, 182, 212, 0.3);
-  }
-
-  .dark-btn {
-    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
-    color: white;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .dark-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(6, 182, 212, 0.5);
-  }
-
-  .dark-box {
-    background: rgba(30, 41, 59, 0.8);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(6, 182, 212, 0.2);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  }
-
-  /* Modern Glass Card */
-  .glass-card {
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(16px);
-    position: relative;
-  }
-
-  .glass-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  }
-
-  .glass-card:hover {
-    transform: translateY(-8px);
-  }
-
-  /* Weather Box with Modern Animation */
-  .weather-box {
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(16px);
-    position: relative;
-  }
-
-  .weather-box:hover {
-    transform: translateY(-6px) scale(1.03);
-  }
-
-  /* Gradient Text */
-  .gradient-text-light {
-    background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-dark {
-    background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Smooth Transitions */
-  .transition-theme {
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Modern Input */
-  .modern-input {
-    transition: all 0.3s ease;
-  }
-
-  .modern-input:focus {
-    transform: scale(1.02);
-  }
-
-  /* Animated Background */
-  .animated-bg-light {
-    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
-    background-size: 200% 200%;
-    animation: gradientShift 15s ease infinite;
-  }
-
-  .animated-bg-dark {
-    background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e293b 100%);
-    background-size: 200% 200%;
-    animation: gradientShift 15s ease infinite;
-  }
-
-  @keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  /* Floating Animation */
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
-
-  .float-animation {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  /* Pulse Animation for Icons */
-  @keyframes pulse-subtle {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.9; transform: scale(1.05); }
-  }
-
-  .pulse-subtle {
-    animation: pulse-subtle 2s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
